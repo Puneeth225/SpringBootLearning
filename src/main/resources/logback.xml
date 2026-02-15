@@ -1,0 +1,36 @@
+<Configuration>
+
+    <appender name="myConsole" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>
+                %d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n
+            </pattern>
+        </encoder>
+    </appender>
+
+    <appender name="myFileConsole" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>
+            journalApp.log
+            <!--            give the filepath where we need to print logs
+                        FileAppender will create a file with the name journalApp.log and print all the logs in that file. If the file is not present it will create a new file and print logs in it. If the file is already present then it will append the logs to that file.-->
+            <!--            rolling file appender is used to create a new file after a certain size of the file is reached. It will create a new file with the name journalApp.log.1 and print logs in that file. If the file is not present it will create a new file and print logs in it. If the file is already present then it will append the logs to that file. After reaching the size limit it will create a new file with the name journalApp.log.2 and print logs in that file. This process will continue until the max history is reached. After reaching the max history it will delete the oldest file and create a new file with the name journalApp.log.3 and print logs in that file.-->
+        </file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <fileNamePattern>journalApp.%d{yyyy-MM-dd_HH-mm}.%i.log</fileNamePattern>
+            <maxFileSize>10MB</maxFileSize>
+            <maxHistory>10</maxHistory>
+        </rollingPolicy>
+
+        <encoder>
+            <pattern>
+                %d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n
+            </pattern>
+        </encoder>
+    </appender>
+
+    <root level="INFO">
+        <appender-ref ref="myConsole"/>
+        <appender-ref ref="myFileConsole"/>
+    </root>
+
+</Configuration>
